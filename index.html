@@ -1,10 +1,10 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Century: Neon Cyber Clash</title>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>EL//YA</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#0B0D11"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icone-192.png">
 <style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:#0B0D11}body{margin:0}[hidden]{display:none!important}</style></head><body>
-<title>Neon Sports protótipo</title>
-<meta name="claude:search" content="Protótipo 3D de Neon Sports, corrida de patins cyberpunk com disputa de bola. O jogador escolhe entre 7 personagens de classes diferentes e 4 pistas, usa golpe e super e sobe de rank de E a S+. Lembra um jogo no estilo Motorball.">
+<title>EL//YA protótipo</title>
+<meta name="claude:search" content="Protótipo 3D de EL//YA, corrida de patins cyberpunk com disputa de bola. O jogador escolhe entre 7 personagens de classes diferentes e 4 pistas, usa golpe e super e sobe de rank de E a S+. Lembra um jogo no estilo Motorball.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&display=swap">
 <style>
@@ -73,7 +73,7 @@ body.canhoto #super{right:auto;left:max(8px,env(safe-area-inset-left,0px))}
 <button class="btn hud" id="super">SUPER</button>
 <button class="btn hud" id="nitro">NITRO</button>
 <div id="msg">
-  <h1 id="title">NEON SPORTS</h1>
+  <h1 id="title">EL//YA</h1>
   <div class="tabs" id="tabs"></div>
   <div class="chips" id="chips"></div>
   <div id="info" style="display:flex;flex-direction:column;gap:6px"></div>
@@ -99,7 +99,7 @@ const NM=window.NEON_MAPS,TRACKS=[...NM.RACING_MAPS,...NM.MOTORBALL_MAPS,...NM.R
 const BY={};[...TRACKS,...ARENAS].forEach(m=>BY[m.id]=m);
 
 const MODES=[
-{id:'bola',name:'Bola Neon',desc:'O Motorball de Neon Sports: pegue a bola, segure e marque mais pontos.'},
+{id:'bola',name:'Bola Neon',desc:'O Motorball de EL//YA: pegue a bola, segure e marque mais pontos.'},
 {id:'corrida',name:'Corrida',desc:'Sem bola. Quem completar as voltas primeiro vence. Golpes e armadilhas valem.'},
 {id:'tempo',name:'Contra o Relógio',desc:'Só você e a pista. Faça a volta mais limpa que conseguir.'},
 {id:'batalha',name:'Batalha',desc:'90 segundos. Cada golpe certeiro vale 50 pontos, e os rivais atacam de volta.'},
@@ -567,7 +567,7 @@ addEventListener('blur',()=>{for(const k in keys)keys[k]=false;});
 /* ---------- menu ---------- */
 const bar=(n,v)=>`<div class="stat"><span>${n}</span><i style="width:${v*20}%"></i></div>`;
 function menu(){
-  document.body.classList.add('menu');$('msg').hidden=false;$('title').textContent='NEON SPORTS';$('go').textContent='CORRER';
+  document.body.classList.add('menu');$('msg').hidden=false;$('title').textContent='EL//YA';$('go').textContent='CORRER';
   $('tabs').innerHTML='<button data-i="home">‹ Início</button>'+['','Pista','Modo','Como jogar'].map((n,i)=>n&&`<button data-i="${i}" class="${i===tab?'on':''}">${n}</button>`).join('');
   const list=tab===0?CHARS.map(c=>c.cls):tab===1?TRACKS.map(t=>t.nome):tab===2?MODES.map(m=>m.name):[];
   $('chips').innerHTML=list.map((n,i)=>`<button data-i="${i}" class="${i===[sel,selT,mo][tab]?'on':''}">${n}</button>`).join('');
@@ -731,11 +731,11 @@ window.__ns={pick(c,t,m){sel=c;selT=t;mo=m;},warp(x,z){s.x=x;s.z=z;},quest:()=>q
 <script src="hub.js"></script>
 
 <div id="abertura" style="position:fixed;inset:0;z-index:40;background:#0B0D11;display:flex;align-items:center;justify-content:center">
- <img src="capa.jpg" alt="Century: Neon Cyber Clash, Motorball Update" style="width:100%;height:100%;object-fit:contain">
+ <img src="capa.jpg" alt="EL//YA" style="width:100%;height:100%;object-fit:contain">
  <button onclick="this.parentNode.remove()" style="position:absolute;bottom:calc(14px + env(safe-area-inset-bottom,0px));right:max(16px,env(safe-area-inset-right,0px));background:#FF7A1A;color:#0B0D11;border:0;padding:12px 22px;font:700 16px system-ui">TOCAR PARA JOGAR</button></div>
 <button id="atualizar" hidden style="position:fixed;z-index:50;left:50%;transform:translateX(-50%);top:calc(6px + env(safe-area-inset-top,0px));background:#FF7A1A;color:#0B0D11;border:0;padding:8px 14px;font-weight:700">Atualização disponível: tocar para aplicar</button>
 <script>
-(()=>{const V='20261229-174915',b=document.getElementById('atualizar');
+(()=>{const V='20261229-235038',b=document.getElementById('atualizar');
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});
 const checar=()=>fetch('versao.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{b.hidden=d.versao===V;}).catch(()=>{});
 b.onclick=()=>location.reload();checar();setInterval(checar,600000);

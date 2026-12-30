@@ -1,4 +1,4 @@
-// versão 20261229-174915
+// versão 20261229-235038
 // com internet usa sempre o arquivo mais novo; sem internet usa a cópia guardada
 const CACHE='neon-sports',THREE='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
 const BASE=['./','capa.jpg','personagens.js','mapas.js','hub.js','hub.css','manifest.webmanifest',THREE];
