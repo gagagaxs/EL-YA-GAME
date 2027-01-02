@@ -1,7 +1,7 @@
-// versão 20270101-234144
+// versão 20270101-235627
 // com internet usa sempre o arquivo mais novo; sem internet usa a cópia guardada
 const CACHE='neon-sports',THREE='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
-const BASE=['./','capa.jpg','personagens.js','mapas.js','audio.js','camera.js','acoes.js','hub.js','hub.css','manifest.webmanifest',THREE];
+const BASE=['./','capa.jpg','personagens.js','mapas.js','audio.js','camera.js','acoes.js','hub.js','hub.css','carrega.webp','manifest.webmanifest',THREE];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>Promise.all(BASE.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>{})))));});
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.pathname.endsWith('versao.json'))return;

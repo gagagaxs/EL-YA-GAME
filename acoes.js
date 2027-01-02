@@ -41,7 +41,7 @@ window.NeonAcoes={
   },
   // giro do corpo inteiro em torno do centro (mortal, giro, rolamento e queda)
   corpo(r,mortal,giro,deita){
-    const a=mortal+deita,h=1.4*r.def.b.h;r.lean.rotation.x+=a;r.lean.rotation.y=giro;
+    const a=mortal+deita,h=1.6*r.def.b.h;r.lean.rotation.x+=a;r.lean.rotation.y=giro;
     r.lean.position.set(0,h*(1-Math.cos(mortal))+Math.abs(Math.sin(deita))*.25,-h*Math.sin(mortal));
   },
   // cabeça acompanha o olhar da câmera, dentro do limite do pescoço
