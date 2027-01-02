@@ -33,6 +33,7 @@ window.NeonAcoes={
     else if(nome==='voadora'){m(pD.hip,-1.5,0,.05);m(pD.knee,.05,0,0);m(pE.hip,.3,0,-.2);m(pE.knee,2,0,0);m(r.chest,-.4,.3,0);m(aE.sh,.5,0,-1.2);m(aD.sh,.7,0,1.2);}
     else if(nome==='lancar'||nome==='tiro'){[aE,aD].forEach(a=>{if(nome==='tiro'||a.d>0||forte>0){m(a.sh,-1.55+(forte>0&&nome==='tiro'?-.25:0),0,a.d*.05);m(a.el,-.1,0,0);}});m(r.chest,.15,0,0);}
     else if(nome==='largada'){m(r.chest,.75,0,0);m(r.head,-.65,0,0);m(pE.hip,-1.25,0,-.2);m(pE.knee,1.5,0,0);m(pD.hip,.25,0,.35);m(pD.knee,.35,0,0);m(aE.sh,-.9,0,-.25);m(aD.sh,.9,0,.25);[aE,aD].forEach(a=>m(a.el,-1,0,0));r.pelvis.position.y-=.34*w;}
+    else if(nome==='aero'){m(r.chest,.34,0,0);m(r.head,-.5,0,0);[aE,aD].forEach(a=>{m(a.sh,.62,0,a.d*.28);m(a.el,-.25,0,0);});r.pelvis.position.y-=.2*w;}
     else if(nome==='derrapa'){m(r.chest,-.25,.5,0);m(r.pelvis,-.15,.85,0);m(pE.hip,-.9,0,-.45);m(pE.knee,1.2,0,0);m(pD.hip,-.35,0,.5);m(pD.knee,.25,0,0);m(aE.sh,-.3,0,-1.3);m(aD.sh,.2,0,1.3);r.pelvis.position.y-=.38*w;}
     else if(nome==='maoE'||nome==='maoD'){const a=nome==='maoD'?aD:aE,d=a.d;m(a.sh,-.35,0,d*.55);m(a.el,0,0,0);m(r.chest,.75,0,-d*.55);m(r.pelvis,.35,0,-d*.35);[pE,pD].forEach(l=>{m(l.hip,-1.15,0,l.d===d?d*.1:l.d*.45);m(l.knee,l.d===d?1.9:.7,0,0);});r.pelvis.position.y-=.62*w;}
     else if(nome==='encolhe'){[pE,pD].forEach(l=>{m(l.hip,-1.7,0,l.d*.12);m(l.knee,2.1,0,0);});[aE,aD].forEach(a=>{m(a.sh,-1,0,a.d*.3);m(a.el,-1.5,0,0);});m(r.chest,.7,0,0);m(r.head,.3,0,0);}
